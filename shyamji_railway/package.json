@@ -1,0 +1,21 @@
+{
+  "name": "shyamji-tech",
+  "version": "1.0.0",
+  "description": "Full-stack startup website",
+  "scripts": {
+    "install-all": "npm install --legacy-peer-deps && cd backend && npm install --legacy-peer-deps && cd ../frontend && npm install --legacy-peer-deps",
+    "build": "cd backend && npm install --legacy-peer-deps && npx prisma generate && cd ../frontend && npm install --legacy-peer-deps && npm run build",
+    "start": "cd backend && npx prisma db push && node src/index.js",
+    "seed": "cd backend && node prisma/seed.js",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",
+    "prisma:push": "cd backend && npx prisma db push",
+    "prisma:migrate": "cd backend && npx prisma migrate deploy",
+    "prisma:seed": "cd backend && node prisma/seed.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
